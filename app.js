@@ -573,9 +573,9 @@ if (typeof document !== "undefined") (function () {
   rebuildWords();
   nextWord();
   renderRecent();
-  const TABS = ["nouns", "verbs", "practice"];
+  const TABS = ["practice", "nouns", "verbs"];
   const hashTab = location.hash.slice(1);
-  setTab(TABS.includes(hashTab) ? hashTab : TABS.includes(store.get("tab", "nouns")) ? store.get("tab", "nouns") : "nouns");
+  setTab(TABS.includes(hashTab) ? hashTab : TABS.includes(store.get("tab", "practice")) ? store.get("tab", "practice") : "practice");
   fetch("my-words.txt", { cache: "no-cache" })
     .then(r => r.ok ? r.text() : "")
     .catch(() => "")
