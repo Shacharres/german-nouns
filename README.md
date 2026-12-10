@@ -16,6 +16,21 @@ die Katze; Katzen; 🐈; cat      # spell everything out: article noun; plural; 
 Gender, plural and English are looked up automatically from German Wiktionary (and cached in the browser).
 Lines starting with `#` are ignored. The built-in starter list lives in `words.js`.
 
+## Practice tab
+
+A random mix of A1.1 exercises: translating sentences, building sentences from blocks
+(e.g. `Eva; trinken; das Wasser` → *Eva trinkt das Wasser.*), conjugating verbs, filling in the
+verb in a sentence, vocabulary (typed and multiple choice), der/die/das, and numbers.
+Mistakes come back more often. Exercise types can be switched on/off under the card.
+
+Edit these files to change what gets practised (add a line to add, put `#` in front to switch off):
+
+- **`practice-vocab.js`** — `German = English / other meaning`
+- **`practice-verbs.js`** — `infinitive = English | ich, du, er, wir, ihr, sie | things that can follow / …`
+  (leave the forms empty for regular verbs; they are worked out automatically)
+- **`practice-sentences.js`** — `English = German | other correct version`, and build exercises as
+  `B: block; block; verb; ? = Correct sentence?`. `[brackets]` mark optional words.
+
 ## Hosting on GitHub Pages
 
 1. Push this repo to GitHub.

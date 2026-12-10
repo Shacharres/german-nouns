@@ -415,7 +415,7 @@ if (typeof document !== "undefined") (function () {
       e.preventDefault(); nextWord();
     }
   });
-  for (const id of ["#sg", "#pl", "#vin"]) $(id).addEventListener("focus", e => { state.lastInput = e.target; });
+  for (const id of ["#sg", "#pl", "#vin", "#pin"]) $(id).addEventListener("focus", e => { state.lastInput = e.target; });
 
   // special characters: don't steal focus (keeps the phone keyboard open)
   document.querySelectorAll(".chars button").forEach(b => {
@@ -463,8 +463,10 @@ if (typeof document !== "undefined") (function () {
     for (const b of document.querySelectorAll("#tabs button")) b.classList.toggle("on", b.dataset.tab === tab);
     $("#tab-nouns").hidden = tab !== "nouns";
     $("#tab-verbs").hidden = tab !== "verbs";
+    $("#tab-practice").hidden = tab !== "practice";
     $("#stats").hidden = tab !== "nouns";
     if (tab === "verbs") $("#vin").focus({ preventScroll: true });
+    else if (tab === "practice") { if (window.Practice) window.Practice.show(); }
     else if (state.phase === "ask" && state.cur) $("#sg").focus({ preventScroll: true });
   }
   $("#tabs").addEventListener("click", e => {
@@ -571,7 +573,9 @@ if (typeof document !== "undefined") (function () {
   rebuildWords();
   nextWord();
   renderRecent();
-  setTab(location.hash === "#verbs" ? "verbs" : store.get("tab", "nouns") === "verbs" ? "verbs" : "nouns");
+  const TABS = ["nouns", "verbs", "practice"];
+  const hashTab = location.hash.slice(1);
+  setTab(TABS.includes(hashTab) ? hashTab : TABS.includes(store.get("tab", "nouns")) ? store.get("tab", "nouns") : "nouns");
   fetch("my-words.txt", { cache: "no-cache" })
     .then(r => r.ok ? r.text() : "")
     .catch(() => "")

@@ -20,6 +20,7 @@
   <nav id="tabs" role="tablist">
     <button type="button" role="tab" data-tab="nouns" class="on">Nouns</button>
     <button type="button" role="tab" data-tab="verbs">Verbs</button>
+    <button type="button" role="tab" data-tab="practice">Practice</button>
   </nav>
 
   <div id="tab-nouns">
@@ -113,10 +114,54 @@
       <div id="vrecent"></div>
     </section>
   </div>
+  <div id="tab-practice" hidden>
+    <section class="card" id="pcard">
+      <div class="phead"><span id="ptype"></span><span id="pstats" aria-live="polite"></span></div>
+      <div id="pintro"></div>
+      <div id="pprompt"></div>
+      <div id="pblocks"></div>
+      <div id="psub"></div>
+      <div id="phint" class="hint"></div>
+
+      <form id="pform" autocomplete="off">
+        <input id="pin" type="text" aria-label="Your answer" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" enterkeyhint="done">
+        <div class="chars" aria-label="Special characters">
+          <button type="button" data-ch="ä">ä</button>
+          <button type="button" data-ch="ö">ö</button>
+          <button type="button" data-ch="ü">ü</button>
+          <button type="button" data-ch="ß">ß</button>
+          <button type="button" data-ch="Ä">Ä</button>
+          <button type="button" data-ch="Ö">Ö</button>
+          <button type="button" data-ch="Ü">Ü</button>
+        </div>
+        <div class="actions">
+          <button type="submit" id="pcheck" class="primary">Check</button>
+          <button type="button" id="pskip">Show answer</button>
+        </div>
+      </form>
+      <div id="pchoices" hidden></div>
+
+      <div id="presult" hidden></div>
+      <button type="button" id="pnext" class="primary wide" hidden>Next →</button>
+    </section>
+
+    <details id="psettings">
+      <summary>Exercise types &amp; word lists</summary>
+      <div class="row" id="ptypes"></div>
+      <p class="hint">The words, verbs and sentences live in <code>practice-vocab.js</code>, <code>practice-verbs.js</code> and
+        <code>practice-sentences.js</code>. Open them in any text editor: add a line to add something, put <code>#</code> in front of a line to switch it off.</p>
+      <div id="pinfo" class="hint"></div>
+      <div class="actions"><button type="button" id="presetProg">Reset practice progress</button></div>
+    </details>
+  </div>
 </main>
 
 <script src="words.js"></script>
 <script src="verbs.js"></script>
 <script src="app.js"></script>
+<script src="practice-vocab.js"></script>
+<script src="practice-verbs.js"></script>
+<script src="practice-sentences.js"></script>
+<script src="practice.js"></script>
 </body>
 </html>

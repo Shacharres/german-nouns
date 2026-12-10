@@ -88,3 +88,35 @@ code { background: var(--bg); padding: 1px 5px; border-radius: 4px; }
 #vrecent { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
 #vrecent button { cursor: pointer; }
 .warn { color: var(--bad); }
+
+/* practice */
+.phead { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 8px; }
+#ptype { font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--accent); }
+#pstats { color: var(--muted); font-size: .85rem; }
+#pintro { color: var(--muted); font-size: .95rem; text-align: center; }
+#pintro .hint { margin-top: 4px; }
+#pprompt { text-align: center; font-size: 1.9rem; font-weight: 700; margin: 14px 0 4px; overflow-wrap: anywhere; }
+#pprompt.long { font-size: 1.35rem; }
+#pprompt .plus { color: var(--muted); font-weight: 400; margin: 0 4px; }
+#pprompt .gap { color: var(--accent); letter-spacing: .05em; }
+#pprompt .pemoji { display: block; font-size: 4rem; margin-bottom: 6px; }
+#pblocks { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 14px 0 4px; }
+#pblocks .block { background: var(--bg); border: 2px solid var(--line); border-radius: 10px; padding: 7px 12px; font-size: 1.1rem; font-weight: 600; }
+#pblocks .block.q { border-color: var(--accent); color: var(--accent); }
+#psub { text-align: center; color: var(--muted); font-style: italic; min-height: 1.4em; margin-bottom: 6px; }
+#phint { text-align: center; margin-bottom: 6px; }
+#pform input { margin: 4px 0 10px; }
+#pchoices { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+#pchoices.three { grid-template-columns: 1fr 1fr 1fr; }
+#pchoices button { padding: 14px 10px; font-size: 1.1rem; font-weight: 600; text-align: left; display: flex; gap: 10px; align-items: center; }
+#pchoices button .k { color: var(--muted); font-size: .8rem; font-weight: 400; }
+#pchoices button.right { background: var(--okbg); border-color: var(--ok); }
+#pchoices button.wrong { background: var(--badbg); border-color: var(--bad); }
+#pchoices button:disabled { cursor: default; color: var(--fg); }
+#pchoices button.art-der, #pchoices button.art-die, #pchoices button.art-das { justify-content: center; font-size: 1.3rem; }
+#presult { margin-top: 14px; }
+#presult .answer.long { font-size: 1.15rem; }
+.ptable { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: .95rem; }
+.ptable td { padding: 4px 6px; border-bottom: 1px solid var(--line); }
+.ptable td:first-child { color: var(--muted); width: 40%; }
+#psettings .row { gap: 8px; }
