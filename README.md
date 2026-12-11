@@ -20,16 +20,16 @@ Lines starting with `#` are ignored. The built-in starter list lives in `words.j
 
 A random mix of A1.1 exercises: translating sentences, building sentences from blocks
 (e.g. `Eva; trinken; das Wasser` → *Eva trinkt das Wasser.*), conjugating verbs, filling in the
-verb in a sentence, vocabulary (typed and multiple choice), der/die/das, and numbers.
+verb in a sentence, building sentences in the Perfekt (past), vocabulary (typed and multiple choice), der/die/das, and numbers.
 Mistakes come back more often. Exercise types can be switched on/off under the card.
 
 Edit these files to change what gets practised (add a line to add, put `#` in front to switch off):
 
 - **`practice-vocab.js`** — `German = English / other meaning`
 - **`practice-verbs.js`** — `infinitive = English | ich, du, er, wir, ihr, sie | things that can follow / …`
-  (leave the forms empty for regular verbs; they are worked out automatically)
+  `| hat gekauft` / `| ist gegangen` (optional, 4th part) gives the Perfekt; leave the forms empty for regular verbs, they are worked out automatically
 - **`practice-sentences.js`** — `English = German | other correct version`, and build exercises as
-  `B: block; block; verb; ? = Correct sentence?`. `[brackets]` mark optional words.
+  `B: block; block; verb; ? = Correct sentence?`, Perfekt ones as `P: English = blocks = answer`. `[brackets]` mark optional words.
 
 ## Hosting on GitHub Pages
 

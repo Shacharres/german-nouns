@@ -10,6 +10,10 @@
 //   verb and put it in the right place. A "?" block means: make a question.
 //   (More build exercises are made automatically from practice-verbs.js.)
 //
+// PERFEKT lines start with "P:"   English = blocks (infinitive!) = correct Perfekt sentence | alternative
+//   e.g.  P: I went shopping yesterday. = gestern; ich; einkaufen = Gestern habe ich eingekauft. | Ich habe gestern eingekauft.
+//   (More Perfekt exercises are made automatically from the verbs that have a Perfekt in practice-verbs.js.)
+//
 // Put # at the start of a line to switch it off.
 const PRACTICE_SENTENCES = `
 # ---------- translate ----------
@@ -128,4 +132,22 @@ B: warum; Tom; Deutsch; lernen; ? = Warum lernt Tom Deutsch?
 B: am Wochenende; meine Eltern; oft; Rad; fahren = Am Wochenende fahren meine Eltern oft Rad.
 B: vielleicht; wir; morgen; ins Kino; gehen = Vielleicht gehen wir morgen ins Kino.
 B: du; heute; mitkommen; ? = Kommst du heute mit?
+
+# ---------- Perfekt (past) ----------
+P: I went shopping yesterday. = gestern; ich; einkaufen = Gestern habe ich eingekauft. | Ich habe gestern eingekauft.
+P: We ate pizza yesterday. = gestern; wir; Pizza; essen = Gestern haben wir Pizza gegessen. | Wir haben gestern Pizza gegessen.
+P: I drank a coffee. = ich; einen Kaffee; trinken = Ich habe einen Kaffee getrunken.
+P: Anna went to Berlin on Saturday. = am Samstag; Anna; nach Berlin; fahren = Am Samstag ist Anna nach Berlin gefahren. | Anna ist am Samstag nach Berlin gefahren.
+P: Did you sleep well? (du) = du; gut; schlafen; ? = Hast du gut geschlafen?
+P: What did you do yesterday? (du) = was; du; gestern; machen; ? = Was hast du gestern gemacht?
+P: I called my mother. = ich; meine Mutter; anrufen = Ich habe meine Mutter angerufen.
+P: We got up early. = wir; früh; aufstehen = Wir sind früh aufgestanden.
+P: He bought a phone. = er; ein Handy; kaufen = Er hat ein Handy gekauft.
+P: Where did you live? (du) = wo; du; wohnen; ? = Wo hast du gewohnt?
+P: They came yesterday. = gestern; sie; kommen = Gestern sind sie gekommen. | Sie sind gestern gekommen.
+P: I read the newspaper. = ich; die Zeitung; lesen = Ich habe die Zeitung gelesen.
+P: She worked a lot last week. = letzte Woche; sie; viel; arbeiten = Letzte Woche hat sie viel gearbeitet. | Sie hat letzte Woche viel gearbeitet.
+P: Did you cook? (ihr) = ihr; kochen; ? = Habt ihr gekocht?
+P: I flew to Paris. = ich; nach Paris; fliegen = Ich bin nach Paris geflogen.
+P: Tom visited a friend. = Tom; einen Freund; besuchen = Tom hat einen Freund besucht.
 `;

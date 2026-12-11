@@ -21,6 +21,7 @@ const P_TIME_RE = /heute|morgen|jetzt|uhr|samstag|wochenende|abend|tag|früh|sp�
 const P_TYPES = [
   { key: "translate", label: "Translate a sentence (English → German)", weight: 3 },
   { key: "build", label: "Build a sentence from blocks", weight: 3 },
+  { key: "perfekt", label: "Build a sentence in the Perfekt (past)", weight: 2.5 },
   { key: "conj", label: "Conjugate a verb", weight: 2 },
   { key: "gap", label: "Fill the gap (verb form in a sentence)", weight: 2 },
   { key: "vocab", label: "Vocabulary (type the meaning)", weight: 3 },
@@ -63,6 +64,8 @@ function parseVerbs(text) {
     const parts = line.slice(i + 1).split("|");
     const en = (parts[0] || "").trim();
     const formsTxt = (parts[1] || "").trim();
+    const ppm = (parts[3] || "").trim().match(/^(hat|ist)\s+(\S.*)$/i);
+    const pp = ppm ? { aux: ppm[1].toLowerCase() === "ist" ? "sein" : "haben", part: ppm[2].trim() } : null;
     const comps = (parts[2] || "").split("/").map(s => s.trim()).filter(Boolean);
     let forms = null;
     if (formsTxt) {
@@ -76,7 +79,7 @@ function parseVerbs(text) {
       }
     }
     if (!forms) { problems.push(inf); continue; }
-    verbs.push({ inf, en, forms, comps });
+    verbs.push({ inf, en, forms, comps, pp });
   }
   return { verbs, problems };
 }
@@ -93,9 +96,19 @@ function tidySentence(s) {
 }
 
 function parseSentences(text) {
-  const trans = [], build = [];
+  const trans = [], build = [], perf = [];
   for (const line of pLines(text)) {
-    const isB = /^B:/i.test(line);
+    const isB = /^B:/i.test(line), isP = /^P:/i.test(line);
+    if (isP) {
+      const f = line.slice(2).split("=").map(x => x.trim());
+      if (f.length < 3) continue;
+      const answers = [];
+      for (const a of f.slice(2).join("=").split("|").map(x => x.trim()).filter(Boolean))
+        for (const x of expandOptional(a)) { const t = tidySentence(x); if (t && !answers.includes(t)) answers.push(t); }
+      const blocks = f[1].split(";").map(x => x.trim()).filter(Boolean);
+      if (f[0] && blocks.length && answers.length) perf.push({ en: f[0], blocks, answers });
+      continue;
+    }
     const body = isB ? line.slice(2).trim() : line;
     const i = body.indexOf("=");
     if (i < 0) continue;
@@ -107,7 +120,7 @@ function parseSentences(text) {
     if (isB) build.push({ blocks: left.split(";").map(s => s.trim()).filter(Boolean), answers });
     else trans.push({ en: left, answers });
   }
-  return { trans, build };
+  return { trans, build, perf };
 }
 
 /* ---------- checking answers ---------- */
@@ -240,6 +253,46 @@ function conjTable(v) {
     `<tr><td>${p === "er" ? "er / sie / es" : p === "sie" ? "sie / Sie" : p}</td><td>${esc(v.forms[i])}</td></tr>`).join("")}</table>`;
 }
 
+const P_PAST_TIMES = ["gestern", "vorgestern", "gestern Abend", "letzte Woche", "am Samstag", "am Wochenende"];
+const P_NOT_PAST_RE = /\b(heute|morgen|jetzt)\b/i;
+
+function perfektSentence(subj, v, comp, kind, time) {
+  const aux = AUX_FORMS[v.pp.aux][P_PERSONS[subj.p]];
+  const words = kind === "question" ? [aux, subj.t, comp, v.pp.part]
+    : kind === "inversion" ? [time, aux, subj.t, comp, v.pp.part] : [subj.t, aux, comp, v.pp.part];
+  return pCap(words.filter(Boolean).join(" ")) + (kind === "question" ? "?" : ".");
+}
+
+function genPerfekt(data, pickItem) {
+  const file = data.sentences.perf;
+  const verbs = data.verbs.filter(v => v.pp && v.comps.some(c => !P_NOT_PAST_RE.test(c)));
+  if (file.length && (!verbs.length || Math.random() < 0.45)) {
+    const b = pickItem(file, x => "p:" + x.answers[0]);
+    return {
+      type: "perfekt", key: "p:" + b.answers[0], intro: "Say it in the Perfekt (past)",
+      promptHtml: esc(b.en), blocks: b.blocks, mode: "text", placeholder: "German sentence", long: true,
+      answer: b.answers[0], others: b.answers, check: input => checkDe(input, b.answers)
+    };
+  }
+  if (!verbs.length) return null;
+  const v = pickItem(verbs, x => "pa:" + x.inf);
+  const subj = pPick(P_SUBJECTS), comp = pPick(v.comps.filter(c => !P_NOT_PAST_RE.test(c)));
+  const kind = chooseKind(comp), time = pPick(P_PAST_TIMES);
+  const answer = perfektSentence(subj, v, comp, kind, time);
+  const answers = [answer];
+  if (kind === "inversion") {            // "Ich habe gestern gekauft" is just as correct
+    const alt = pCap([subj.t, AUX_FORMS[v.pp.aux][P_PERSONS[subj.p]], time, comp, v.pp.part].filter(Boolean).join(" ")) + ".";
+    answers.push(alt);
+  }
+  const lab = subj.label || subj.t;
+  const blocks = kind === "inversion" ? [time, lab, v.inf, comp] : kind === "question" ? [lab, v.inf, comp, "?"] : [lab, v.inf, comp];
+  return {
+    type: "perfekt", key: "pa:" + v.inf, intro: "Say it in the Perfekt (past)",
+    blocks, sub: v.en, mode: "text", placeholder: "German sentence", long: true,
+    answer, others: answers, check: input => checkDe(input, answers)
+  };
+}
+
 function genConj(data, pickItem) {
   if (!data.verbs.length) return null;
   const all = [];
@@ -369,7 +422,7 @@ function genNumber() {
 }
 
 const P_GENERATORS = {
-  translate: genTranslate, build: genBuild, conj: genConj, gap: genGap,
+  translate: genTranslate, build: genBuild, perfekt: genPerfekt, conj: genConj, gap: genGap,
   vocab: genVocab, vocabmc: genVocabMC, article: genArticle, numbers: genNumber
 };
 
@@ -428,7 +481,7 @@ if (typeof document !== "undefined" && document.getElementById("tab-practice")) 
     return null;
   }
 
-  const typeLabel = { translate: "Translate", build: "Build a sentence", conj: "Conjugate", gap: "Fill the gap",
+  const typeLabel = { translate: "Translate", build: "Build a sentence", perfekt: "Perfekt", conj: "Conjugate", gap: "Fill the gap",
     vocab: "Vocabulary", vocabmc: "Vocabulary", article: "Article", numbers: "Numbers" };
 
   function next() {
@@ -441,7 +494,9 @@ if (typeof document !== "undefined" && document.getElementById("tab-practice")) 
     st.lastType = ex.type; st.lastKey = ex.key;
     $("#ptype").textContent = typeLabel[ex.type];
     $("#pintro").innerHTML = ex.intro + (ex.type === "build"
-      ? `<div class="hint">Keep the other blocks in this order. Conjugate the verb and put it in the right place.${ex.blocks.includes("?") ? " <b>?</b> means: make a question." : ""}</div>` : "");
+      ? `<div class="hint">Keep the other blocks in this order. Conjugate the verb and put it in the right place.${ex.blocks.includes("?") ? " <b>?</b> means: make a question." : ""}</div>`
+      : ex.type === "perfekt"
+      ? `<div class="hint">Use <b>haben</b> or <b>sein</b> + Partizip II (at the end). The verb comes second in a statement.${ex.blocks.includes("?") ? " <b>?</b> means: make a question." : ""}</div>` : "");
     $("#pprompt").innerHTML = ex.promptHtml || "";
     $("#pprompt").className = ex.long ? "long" : "";
     $("#pprompt").hidden = !ex.promptHtml;
@@ -614,7 +669,7 @@ if (typeof document !== "undefined" && document.getElementById("tab-practice")) 
     }
   });
   const info = [`${data.vocab.length} words, ${data.verbs.length} verbs, ${data.sentences.trans.length} sentences to translate, ` +
-    `${data.sentences.build.length} sentence-building exercises (plus ones made from the verbs).`];
+    `${data.sentences.build.length} sentence-building exercises and ${data.sentences.perf.length} Perfekt exercises (plus ones made from the verbs).`];
   if (data.verbProblems.length) info.push(`Skipped verbs (add the six forms in practice-verbs.js): ${data.verbProblems.join(", ")}.`);
   $("#pinfo").textContent = info.join(" ");
 
