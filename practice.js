@@ -508,7 +508,7 @@ if (typeof document !== "undefined" && document.getElementById("tab-practice")) 
     $("#pform").hidden = !text;
     $("#pchoices").hidden = text;
     $("#pcheck").disabled = false; $("#pcheck").textContent = "Check";
-    $("#pskip").disabled = false; $("#pskip").hidden = false;
+    $("#pskip").disabled = false; $("#pskip").hidden = false; $("#pskip").textContent = "Show answer";
     if (text) {
       $("#pin").placeholder = ex.placeholder || "";
       $("#pin").setAttribute("inputmode", ex.inputmode || "text");
@@ -603,9 +603,7 @@ if (typeof document !== "undefined" && document.getElementById("tab-practice")) 
     } else {
       renderResult("wrong", ev);
       $("#pcheck").textContent = "Check again";
-      $("#pskip").hidden = true;
-      $("#pnext").textContent = "Give up → next";
-      $("#pnext").hidden = false;
+      $("#pskip").textContent = "Give up";      // shows the answer; Next appears afterwards
       $("#pin").focus({ preventScroll: true });
       $("#pin").select();
     }

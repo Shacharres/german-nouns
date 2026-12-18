@@ -285,6 +285,7 @@ if (typeof document !== "undefined") (function () {
     $("#check").textContent = "Check";
     $("#skip").disabled = false;
     $("#skip").hidden = false;
+    $("#skip").textContent = "Show answer";
     $("#sg").value = "";
     $("#pl").value = "";
     if (!w) { $("#pic").textContent = "Add some words below."; $("#english").textContent = ""; return; }
@@ -385,9 +386,7 @@ if (typeof document !== "undefined") (function () {
     } else {
       renderResult(w, ev, "wrong");
       $("#check").textContent = "Check again";
-      $("#skip").hidden = true;
-      $("#next").textContent = "Give up → next";
-      $("#next").hidden = false;
+      $("#skip").textContent = "Give up";      // shows the answer; Next appears afterwards
       const el = (ev.artOk && ev.nounOk) ? $("#pl") : $("#sg");   // jump to the field that needs fixing
       el.focus({ preventScroll: true });
       el.select();
