@@ -139,6 +139,12 @@ besetzt = occupied / taken
 fertig = ready / finished
 nett = nice / kind
 
+# --- new words ---
+sofort = immediately / right away
+glücklich = happy
+traurig = sad
+wiederholt = repeatedly / repeated
+
 # --- phrases ---
 Hallo = hello / hi
 Tschüss = bye
